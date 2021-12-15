@@ -212,7 +212,7 @@ interface EclipseOptions {
 
 ```typescript
 enum ExecutionEnvironment {
-        J2SE_15 = 'J2SE-1.5';
+        J2SE_1_5 = 'J2SE-1.5';
         JavaSE_1_6 = 'JavaSE-1.6';
         JavaSE_1_7 = 'JavaSE-1.7';
         JavaSE_1_8 = 'JavaSE-1.8';
