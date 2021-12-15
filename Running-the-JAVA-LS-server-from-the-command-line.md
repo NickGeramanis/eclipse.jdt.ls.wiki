@@ -77,172 +77,74 @@ interface JavaConfigurationSettings {
 ```typescript
 interface JavaConfiguration {
         /**
+         * Enable/disable the 'auto build',
+         * default is true
+         */
+        autobuild?: EnabledOption;
+        codeGeneration: CodeGenerationOption
+        completion: CompletionOptions;
+        configuration?: ConfigurationOptions;
+        contentProvider:? ContentProvider;
+        eclipse?: EclipseOptions;
+        errors?: ErrorsOptions;
+        executeCommand?: EnabledOption;
+        foldingRange?: EnabledOption;
+        /**
+         * Enable/disable default Java formatter,
+         * default is true
+         */
+        format?: FormatOption;
+        /**
          * Specifies the folder path to the JDK (8 or more recent) used to launch the Java Language Server.
          * On Windows, backslashes must be escaped, i.e."java.home":"C:\\Program Files\\Java\\jdk1.8.0_161"
          */
         home?: string;
-        errors?: ErrorsOptions;
-        configuration?: ConfigurationOptions;
-        trace?: TraceOptions;
-        import?: ImportOptions;
-        /**
-         * Enable/disable the references code lens,
-         * default is false
-         */
-        referenceCodeLens?: EnabledOption;
-        /**
-         * Enable/disable the signature help,
-         * default is false
-         */
-        signatureHelp?: EnabledOption;
         /**
          * Enable/disable the implementations code lens,
          * default is false
          */
         implementationsCodeLens?: EnabledOption;
-        /**
-         * Enable/disable default Java formatter,
-         * default is true
-         */
-        format?: EnabledOption;
-        saveActions? SaveActions;
-        contentProvider? ContentProvider;
-        /**
-         * Enable/disable the 'auto build',
-         * default is true
-         */
-        autobuild?: EnabledOption;
-        completion: CompletionOptions;
-}
-```
-
-```typescript
-interface EnabledOption {
-        enabled: boolean;
-}
-```
-
-```typescript
-interface ErrorsOptions {
-        incompleteClasspath: IncompleteClasspath;
-}
-```
-
-```typescript
-interface IncompleteClasspath {
-        /**
-         * Specifies the severity of the message when the classpath is incomplete for a Java file,
-         * default is 'warning'
-         */
-        severity: SeverityKind;
-}
-```
-
-```typescript
-enum SeverityKind {
-        ignore = 'ignore';
-        info = 'info';
-        warning = 'warning';
-        error = 'error';
-}
-```
-
-```typescript
-interface ConfigurationOptions {
-        /**
-         * Specifies how modifications on build files update the Java classpath/configuration
-         * default is 'interactive'
-         */
-        updateBuildConfiguration: UpdateBuildConfigurationKind;
+        import?: ImportOption;
         maven?: MavenOptions;
-}
-```
-
-```typescript
-enum UpdateBuildConfigurationKind {
-        disabled = 'disabled';
-        interactive = 'interactive';
-        automatic = 'automatic';
-}
-```
-
-```typescript
-interface TraceOptions {
+        maxConcurrentBuilds?: number;
+        memberSortOrder?: string;
+        project?: ProjectOptions;
+        quickfix?: QuickFixOption;
         /**
-         * Traces the communication between VS Code and the Java language server,
-         * default is 'of'
-         */
-        server: TraceKind;
-}
-```
-
-```typescript
-enum TraceKind {
-        off = 'off';
-        messages = 'messages';
-        verbose = 'verbose';
-}
-```
-
-```typescript
-interface ImportOptions {
-        /**
-         * Enable/disable the Gradle importer,
-         * default is true
-         */
-        gradle: EnabledOption;
-        /**
-         * Enable/disable the Maven importer,
-         * default is true
-         */
-        maven: EnabledOption;
-        /**
-         * Configure glob patterns for excluding folders,
-         * default is 
-         * [
-         *   "**/node_modules/**",
-         *   "**/.metadata/**",
-         *   "**/archetype-resources/**",
-         *   "**/META-INF/maven/**"
-         * ]
-         */
-        exclusions: string[];
-}
-```
-
-```typescript
-interface MavenOptions {
-        /**
-         * Absolute path to Maven's settings.xml"
-         */
-        userSettings: string;
-
-}
-```
-
-```typescript
-interface SaveActions {
-        /**
-         * Enable/disable auto organize imports on save action,
+         * Enable/disable the references code lens,
          * default is false
          */
-        organizeImports: boolean;
-
+        referenceCodeLens?: EnabledOption;
+        references?: ReferencesOption;
+        rename?: EnabledOption;
+        saveActions?: SaveActions;
+        selectionRange?: EnabledOption;
+        settings?: SettingsOption;
+        /**
+         * Enable/disable the signature help,
+         * default is false
+         */
+        signatureHelp?: EnabledOption;
+        sources?: SourcesOption;
+        symbols?: SymbolsOption;
+        templates?: TemplatesOption;
+        trace?: TraceOptions;
 }
 ```
 
 ```typescript
-interface ContentProvider {
-        /**
-         * Preferred content provider (a 3rd party decompiler id, usually)
-         */
-        preferred: string;
-
+interface CodeGenerationOption {
+        generateComments?: boolean;
+        hashCodeEquals?: HashCodeOption;
+        insertionLocation?: string;
+        toString?: ToStringOption;
+        useBlocks?: boolean;
 }
 ```
 
 ```typescript
 interface CompletionOptions {
+        enabled?: boolean;
         /**
          * Defines a list of static members or types with static members.
          * Content assist will propose those static members even if the import is missing
@@ -268,8 +170,291 @@ interface CompletionOptions {
          *   "com",
          *   "org"
          * ]
-        importOrder?: string;
+         */
+        filteredTypes?:string[];
+        guessMethodArguments?: boolean;
+        importOrder?: string[];
+        maxResults?: number;
+        overwrite?: boolean;
 
+}
+```
+
+```typescript
+interface ConfigurationOptions {
+        maven?: MavenOption;
+        runtimes?: string[];
+        /**
+         * Specifies how modifications on build files update the Java classpath/configuration
+         * default is 'interactive'
+         */
+        updateBuildConfiguration: UpdateBuildConfigurationKind;
+}
+```
+
+```typescript
+interface ContentProvider {
+        /**
+         * Preferred content provider (a 3rd party decompiler id, usually)
+         */
+        preferred: string;
+
+}
+```
+
+```typescript
+interface EclipseOptions {
+        downloadSources: boolean;
+}
+```
+
+```typescript
+interface EnabledOption {
+        enabled: boolean;
+}
+```
+
+```typescript
+interface ErrorsOptions {
+        incompleteClasspath: IncompleteClasspath;
+}
+```
+
+```typescript
+interface FormatOption {
+        comments?: EnabledOption;
+        enabled?: boolean;
+        insertSpaces?: boolean;
+        onType?: EnabledOption;
+        settings?: FormatSettingsOption;
+        tabSize?: number;
+}
+```
+
+```typescript
+interface FormatSettingsOption {
+        profile?: string;
+        url?: string;
+}
+```
+
+```typescript
+interface GradleOption {
+        arguments?: string[];
+        enabled?: boolean;
+        home?: string;
+        java?: HomeOption;
+        jvmArguments?: string[];
+        offline?: EnabledOption;
+        user?: HomeOption;
+        version?: string;
+        wrapper?: GradleWrapperOption;
+}
+```
+
+```typescript
+interface GradleWrapperOption {
+        enabled?: boolean;
+        checksums?: string[];
+}
+```
+
+```typescript
+interface HashCodeOption {
+        useInstanceof?: boolean;
+        useJava7Objects?: boolean;
+}
+```
+
+```typescript
+interface HomeOption {
+        home: string;
+}
+```
+
+```typescript
+interface ImportOption {
+        exclusions: string[];
+        /**
+         * Enable/disable the Gradle importer,
+         * default is true
+         */
+        gradle?: GradleOption;
+        /**
+         * Enable/disable the Maven importer,
+         * default is true
+         */
+        maven?: EnabledOption;
+        /**
+         * Configure glob patterns for excluding folders,
+         * default is 
+         * [
+         *   "**/node_modules/**",
+         *   "**/.metadata/**",
+         *   "**/archetype-resources/**",
+         *   "**/META-INF/maven/**"
+         * ]
+         */
+}
+```
+
+
+```typescript
+interface ImportsOption {
+
+}
+```
+
+```typescript
+interface IncompleteClasspath {
+        /**
+         * Specifies the severity of the message when the classpath is incomplete for a Java file,
+         * default is 'warning'
+         */
+        severity: SeverityKind;
+}
+```
+
+```typescript
+interface OrganizeImportsOption {
+        starThreshold?: number;
+        staticStarThreshold?: number;
+}
+```
+
+```typescript
+interface QuickFixOption {
+        showAt: string;
+}
+```
+
+```typescript
+interface MavenOption {
+        /**
+         * Absolute path to Maven's settings.xml"
+         */
+        userSettings?: string;
+        globalSettings?: string;
+        notCoveredPluginExecutionSeverity?: string;
+}
+```
+
+```typescript
+interface MavenOptions {
+        downloadSources?: boolean;
+        updateSnapshots?: boolean;
+}
+```
+
+```typescript
+interface ProjectOptions {
+        outputPath?: string;
+        referencedLibraries?: string[] | ReferencedLibrariesOption; 
+        resourceFilters?: string [];
+        sourcePaths?: string [];
+}
+```
+
+```typescript
+interface ReferencedLibrariesOption {
+        exclude?: string[];
+        include: string[];
+        sources?: SourceOption[];
+}
+```
+
+```typescript
+interface ReferencesOption {
+        includeAccessors?: boolean;
+        includeDecompiledSources?: boolean;
+}
+```
+
+```typescript
+interface SaveActions {
+        /**
+         * Enable/disable auto organize imports on save action,
+         * default is false
+         */
+        organizeImports: boolean;
+
+}
+```
+
+```typescript
+interface SettingsOption {
+        url?: string;
+}
+```
+
+```typescript
+enum SeverityKind {
+        ignore = 'ignore';
+        info = 'info';
+        warning = 'warning';
+        error = 'error';
+}
+```
+
+```typescript
+interface SourceOption {
+        library: string;
+        source: string;
+}
+```
+
+```typescript
+interface SourcesOption {
+        organizeImports: OrganizeImportsOption;
+}
+```
+
+```typescript
+interface SymbolsOption {
+        includeSourceMethodDeclarations?: boolean;
+}
+```
+
+```typescript
+interface TemplatesOption {
+        fileHeader?: string[];
+        typeComment?: string[];
+}
+```
+
+```typescript
+interface ToStringOption {
+        codeStyle?: string;
+        limitElements?: number;
+        listArrayContents?: boolean;
+        skipNullValues?: boolean;
+        template?: string;
+}
+```
+
+```typescript
+interface TraceOptions {
+        /**
+         * Traces the communication between VS Code and the Java language server,
+         * default is 'of'
+         */
+        server: TraceKind;
+}
+```
+
+```typescript
+enum TraceKind {
+        off = 'off';
+        messages = 'messages';
+        verbose = 'verbose';
+}
+```
+
+```typescript
+enum UpdateBuildConfigurationKind {
+        disabled = 'disabled';
+        interactive = 'interactive';
+        automatic = 'automatic';
 }
 ```
 
