@@ -47,6 +47,8 @@ For socket, the client is expected to create the connections and wait for the se
 
 The [initialize](https://github.com/Microsoft/language-server-protocol/blob/master/versions/protocol-2-x.md#initialize) request recognizes the following options:
 
+(Note that many of these options are parsed in [Preferences.java](https://github.com/eclipse/eclipse.jdt.ls/blob/master/org.eclipse.jdt.ls.core/src/org/eclipse/jdt/ls/core/internal/preferences/Preferences.java) so this would also be a good resource for any further clarification)
+
 ```typescript
 interface InitializationOptions {
         /**
