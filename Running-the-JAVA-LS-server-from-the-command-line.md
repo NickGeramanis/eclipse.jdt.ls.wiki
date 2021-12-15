@@ -185,7 +185,7 @@ interface CompletionOptions {
 ```typescript
 interface ConfigurationOptions {
         maven?: MavenOption;
-        runtimes?: string[];
+        runtimes?: RuntimeOption[];
         /**
          * Specifies how modifications on build files update the Java classpath/configuration
          * default is 'interactive'
@@ -207,6 +207,24 @@ interface ContentProvider {
 ```typescript
 interface EclipseOptions {
         downloadSources: boolean;
+}
+```
+
+```typescript
+enum ExecutionEnvironment {
+        J2SE_15 = 'J2SE-1.5';
+        JavaSE_1_6 = 'JavaSE-1.6';
+        JavaSE_1_7 = 'JavaSE-1.7';
+        JavaSE_1_8 = 'JavaSE-1.8';
+        JavaSE_9  = 'JavaSE-9';
+        JavaSE_10 = 'JavaSE-10';
+        JavaSE_11 = 'JavaSE-11';
+        JavaSE_12 = 'JavaSE-12';
+        JavaSE_13 = 'JavaSE-13';
+        JavaSE_14 = 'JavaSE-14';
+        JavaSE_15 = 'JavaSE-15';
+        JavaSE_16 = 'JavaSE-16';
+        JavaSE_17 = 'JavaSE-17'; 
 }
 ```
 
@@ -369,6 +387,16 @@ interface ReferencedLibrariesOption {
 interface ReferencesOption {
         includeAccessors?: boolean;
         includeDecompiledSources?: boolean;
+}
+```
+
+```typescript
+interface RuntimeOption {
+        name: ExecutionEnvironment;
+        path: string;
+        javadoc?: string;
+        sources?: string;
+        default?: boolean;
 }
 ```
 
