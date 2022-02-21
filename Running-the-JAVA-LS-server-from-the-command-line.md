@@ -10,11 +10,27 @@
 
 5. To start the server in the active terminal, run:
 ```bash
-java -agentlib:jdwp=transport=dt_socket,server=y,suspend=n,address=1044 -Declipse.application=org.eclipse.jdt.ls.core.id1 -Dosgi.bundles.defaultStartLevel=4 -Declipse.product=org.eclipse.jdt.ls.core.product -Dlog.protocol=true -Dlog.level=ALL -noverify -Xmx1G -jar ./plugins/org.eclipse.equinox.launcher_1.4.0.v20161219-1356.jar -configuration ./config_linux -data /path/to/data
+java \
+-agentlib:jdwp=transport=dt_socket,server=y,suspend=n,address=1044 \
+-Declipse.application=org.eclipse.jdt.ls.core.id1 \
+-Dosgi.bundles.defaultStartLevel=4 \
+-Declipse.product=org.eclipse.jdt.ls.core.product \
+-Dlog.protocol=true -Dlog.level=ALL -noverify -Xmx1G \
+-jar ./plugins/org.eclipse.equinox.launcher_1.4.0.v20161219-1356.jar \
+-configuration ./config_linux -data /path/to/data
 ```
 When running with JDK9, you need to start the server with some extra parameters:
 ```
-java -agentlib:jdwp=transport=dt_socket,server=y,suspend=n,address=1044 -Declipse.application=org.eclipse.jdt.ls.core.id1 -Dosgi.bundles.defaultStartLevel=4 -Declipse.product=org.eclipse.jdt.ls.core.product -Dlog.protocol=true -Dlog.level=ALL -noverify -Xmx1G -jar ./plugins/org.eclipse.equinox.launcher_1.4.0.v20161219-1356.jar -configuration ./config_linux -data /path/to/data --add-modules=ALL-SYSTEM --add-opens java.base/java.util=ALL-UNNAMED --add-opens java.base/java.lang=ALL-UNNAMED
+java \
+-agentlib:jdwp=transport=dt_socket,server=y,suspend=n,address=1044 \
+-Declipse.application=org.eclipse.jdt.ls.core.id1 \
+-Dosgi.bundles.defaultStartLevel=4 \
+-Declipse.product=org.eclipse.jdt.ls.core.product -Dlog.protocol=true \
+-Dlog.level=ALL -noverify -Xmx1G \
+-jar ./plugins/org.eclipse.equinox.launcher_1.4.0.v20161219-1356.jar \
+-configuration ./config_linux -data /path/to/data \
+--add-modules=ALL-SYSTEM --add-opens java.base/java.util=ALL-UNNAMED \
+--add-opens java.base/java.lang=ALL-UNNAMED
 ```
 
 6. Choosing a value for `-configuration`: this is the path to your platform's configuration directory. For linux, use `./config_linux`. For windows, use `./config_win`. For mac/OS X, use `./config_mac`.
