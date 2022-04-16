@@ -72,9 +72,9 @@ interface InitializationOptions {
          */
         bundles?: string[];
         /**
-         * a list of workspace folders
+         * a list of workspace folders (as URIs)
          */
-        workspaceFolders?: WorkspaceFolder[];
+        workspaceFolders?: string[];
         /**
          * Java LS configuration settings
          */
