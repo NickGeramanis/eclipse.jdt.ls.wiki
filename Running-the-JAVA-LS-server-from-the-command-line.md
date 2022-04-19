@@ -123,6 +123,7 @@ interface JavaConfiguration {
          */
         implementationsCodeLens?: EnabledOption;
         import?: ImportOption;
+        inlayhints?: InlayHints;
         maven?: MavenOptions;
         maxConcurrentBuilds?: number;
         memberSortOrder?: string;
@@ -240,7 +241,9 @@ enum ExecutionEnvironment {
         JavaSE_14 = 'JavaSE-14';
         JavaSE_15 = 'JavaSE-15';
         JavaSE_16 = 'JavaSE-16';
-        JavaSE_17 = 'JavaSE-17'; 
+        JavaSE_17 = 'JavaSE-17';
+        JavaSE_18 = 'JavaSE-18';
+
 }
 ```
 
@@ -348,6 +351,12 @@ interface IncompleteClasspath {
          * default is 'warning'
          */
         severity: SeverityKind;
+}
+```
+
+```typescript
+interface InlayHints {
+        parameterNames: EnabledOption;
 }
 ```
 
