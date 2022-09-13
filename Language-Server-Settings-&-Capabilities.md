@@ -228,6 +228,6 @@ inferSelectionSupport - The list of commands for which a client supports using a
 moveRefactoringSupport - Client supports refactoring that involves moving a Java member.
 onCompletionItemSelectedCommand - The command to be performed (if any) once a completion item is selected.
 overrideMethodsPromptSupport - Client supports using a prompt to allow a user to configure behaviour for the Override/Implement methods operation.
-resolveAdditionalTextEditsSupport - 
+resolveAdditionalTextEditsSupport - Client supports applying additional (potentially computationally intensive) text edits relating to a completion.
 shouldLanguageServerExitOnShutdown - Client property indicating that the language server should exit immediately on receiving a shutdown() request, without waiting for the additional exit() request from the client.
 ```
