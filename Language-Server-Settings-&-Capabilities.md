@@ -217,8 +217,8 @@ advancedGenerateAccessorsSupport - Client supports using a prompt to allow a use
 advancedIntroduceParameterRefactoringSupport - Client supports "Introduce Parameter" refactoring operations represented as commands rather than code actions.
 advancedOrganizeImportsSupport - Client supports "Organize Imports" operations represented as commands rather than code actions.
 classFileContentsSupport - Client supports rendering of class file contents.
-clientDocumentSymbolProvider - 
-clientHoverProvider - 
+clientDocumentSymbolProvider - Client supports providing document symbols.
+clientHoverProvider - Client supports providing document hover.
 generateConstructorsPromptSupport - Client supports using a prompt to allow a user to configure behaviour for generating constructors.
 generateDelegateMethodsPromptSupport - Client supports using a prompt to allow a user to configure behaviour for generating delegate methods.
 generateToStringPromptSupport - Client supports using a prompt to allow a user to configure behaviour for generating toString() method.
