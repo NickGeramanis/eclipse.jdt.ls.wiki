@@ -209,25 +209,42 @@ These are options that change the behaviour of the language server that are beyo
 
 The list of options can be viewed in the [`ClientPreferences.java`](https://github.com/eclipse/eclipse.jdt.ls/blob/master/org.eclipse.jdt.ls.core/src/org/eclipse/jdt/ls/core/internal/preferences/ClientPreferences.java)
 
-```
-actionableNotificationSupported - [Experimental] Enable/disable progress reports from background processes on the server.
-actionableRuntimeNotificationSupport - Client supports receiving notifications that may result in performing certain actions/commands on the client side.
-advancedExtractRefactoringSupport - Client support "Extract" refactoring operations represented as commands rather than code actions.
-advancedGenerateAccessorsSupport - Client supports using a prompt to allow a user to configure behaviour for generating Getters/Setters.
-advancedIntroduceParameterRefactoringSupport - Client supports "Introduce Parameter" refactoring operations represented as commands rather than code actions.
-advancedOrganizeImportsSupport - Client supports "Organize Imports" operations represented as commands rather than code actions.
-classFileContentsSupport - Client supports rendering of class file contents.
-clientDocumentSymbolProvider - Client supports providing document symbols.
-clientHoverProvider - Client supports providing document hover.
-generateConstructorsPromptSupport - Client supports using a prompt to allow a user to configure behaviour for generating constructors.
-generateDelegateMethodsPromptSupport - Client supports using a prompt to allow a user to configure behaviour for generating delegate methods.
-generateToStringPromptSupport - Client supports using a prompt to allow a user to configure behaviour for generating toString() method.
-gradleChecksumWrapperPromptSupport - Client supports using a prompt to allow a user to configure behaviour when a Gradle wrapper's checksum is not known or trusted.
-hashCodeEqualsPromptSupport - Client supports using a prompt to allow a user to configure behaviour for generating hashCode() & equals() methods.
-inferSelectionSupport - The list of commands for which a client supports using a prompt to allow a user to select from a series of inferred selections. This is often needed when a refactoring is activated without a selection and multiple terms may be applicable.
-moveRefactoringSupport - Client supports refactoring that involves moving a Java member.
-onCompletionItemSelectedCommand - The command to be performed (if any) once a completion item is selected.
-overrideMethodsPromptSupport - Client supports using a prompt to allow a user to configure behaviour for the Override/Implement methods operation.
-resolveAdditionalTextEditsSupport - Client supports applying additional (potentially computationally intensive) text edits relating to a completion.
-shouldLanguageServerExitOnShutdown - Client property indicating that the language server should exit immediately on receiving a shutdown() request, without waiting for the additional exit() request from the client.
-```
+`actionableNotificationSupported` - [Experimental] Enable/disable progress reports from background processes on the server.
+
+`actionableRuntimeNotificationSupport` - Client supports receiving notifications that may result in performing certain actions/commands on the client side.
+
+`advancedExtractRefactoringSupport` - Client support "Extract" refactoring operations represented as commands rather than code actions.
+
+`advancedGenerateAccessorsSupport` - Client supports using a prompt to allow a user to configure behaviour for generating Getters/Setters.
+
+`advancedIntroduceParameterRefactoringSupport` - Client supports "Introduce Parameter" refactoring operations represented as commands rather than code actions.
+
+`advancedOrganizeImportsSupport` - Client supports "Organize Imports" operations represented as commands rather than code actions.
+
+`classFileContentsSupport` - Client supports rendering of class file contents.
+
+`clientDocumentSymbolProvider` - Client supports providing document symbols.
+
+`clientHoverProvider` - Client supports providing document hover.
+
+`generateConstructorsPromptSupport` - Client supports using a prompt to allow a user to configure behaviour for generating constructors.
+
+`generateDelegateMethodsPromptSupport` - Client supports using a prompt to allow a user to configure behaviour for generating delegate methods.
+
+`generateToStringPromptSupport` - Client supports using a prompt to allow a user to configure behaviour for generating toString() method.
+
+`gradleChecksumWrapperPromptSupport` - Client supports using a prompt to allow a user to configure behaviour when a Gradle wrapper's checksum is not known or trusted.
+
+`hashCodeEqualsPromptSupport` - Client supports using a prompt to allow a user to configure behaviour for generating hashCode() & equals() methods.
+
+`inferSelectionSupport` - The list of commands for which a client supports using a prompt to allow a user to select from a series of inferred selections. This is often needed when a refactoring is activated without a selection and multiple terms may be applicable.
+
+`moveRefactoringSupport` - Client supports refactoring that involves moving a Java member.
+
+`onCompletionItemSelectedCommand` - The command to be performed (if any) once a completion item is selected.
+
+`overrideMethodsPromptSupport` - Client supports using a prompt to allow a user to configure behaviour for the Override/Implement methods operation.
+
+`resolveAdditionalTextEditsSupport` - Client supports applying additional (potentially computationally intensive) text edits relating to a completion.
+
+`shouldLanguageServerExitOnShutdown` - Client property indicating that the language server should exit immediately on receiving a shutdown() request, without waiting for the additional exit() request from the client.
