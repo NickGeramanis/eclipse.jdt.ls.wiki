@@ -99,7 +99,9 @@ interface JavaConfiguration {
          * default is true
          */
         autobuild?: EnabledOption;
+        cleanup?: CleanUpOption;
         codeGeneration: CodeGenerationOption
+        codeAction: CodeActionOption;
         completion: CompletionOptions;
         configuration?: ConfigurationOptions;
         contentProvider:? ContentProvider;
@@ -124,6 +126,7 @@ interface JavaConfiguration {
         implementationsCodeLens?: EnabledOption;
         import?: ImportOption;
         inlayhints?: InlayHints;
+        jdt?: JDTOptions;
         maven?: MavenOptions;
         maxConcurrentBuilds?: number;
         memberSortOrder?: string;
@@ -143,11 +146,38 @@ interface JavaConfiguration {
          * Enable/disable the signature help,
          * default is false
          */
-        signatureHelp?: EnabledOption;
+        signatureHelp?: SignatureHelpOption;
         sources?: SourcesOption;
         symbols?: SymbolsOption;
         templates?: TemplatesOption;
         trace?: TraceOptions;
+}
+```
+
+```typescript
+enum CleanUpOnSaveActions {
+        qualifyMembers = 'qualifyMembers',
+        qualifyStaticMembers = 'qualifyStaticMembers',
+        addOverride = 'addOverride',
+        addDeprecated = 'addDeprecated',
+        stringConcatToTextBlock = 'stringConcatToTextBlock',
+        invertEquals = 'invertEquals',
+        addFinalModifier = 'addFinalModifier',
+        instanceofPatternMatch = 'instanceofPatternMatch',
+        lambdaExpression = 'lambdaExpression',
+        switchExpression = 'switchExpression'
+}
+```
+
+```typescript
+interface CleanUpOption {
+        actionsOnSave?: CleanUpOnSaveActions[];
+}
+```
+
+```typescript
+interface CodeActionOption {
+        sortMembers: SortMembersOption;
 }
 ```
 
@@ -158,6 +188,13 @@ interface CodeGenerationOption {
         insertionLocation?: string;
         toString?: ToStringOption;
         useBlocks?: boolean;
+}
+```
+
+```typescript
+enum CompletionMatchCaseOption {
+        off = 'OFF',
+        firstletter = 'FIRSTLETTER'
 }
 ```
 
@@ -193,9 +230,10 @@ interface CompletionOptions {
         filteredTypes?:string[];
         guessMethodArguments?: boolean;
         importOrder?: string[];
+        matchCase?: CompletionMatchCaseOption;
         maxResults?: number;
         overwrite?: boolean;
-
+        postfix?: EnableOption;
 }
 ```
 
@@ -229,20 +267,21 @@ interface EclipseOptions {
 
 ```typescript
 enum ExecutionEnvironment {
-        J2SE_1_5 = 'J2SE-1.5';
-        JavaSE_1_6 = 'JavaSE-1.6';
-        JavaSE_1_7 = 'JavaSE-1.7';
-        JavaSE_1_8 = 'JavaSE-1.8';
-        JavaSE_9  = 'JavaSE-9';
-        JavaSE_10 = 'JavaSE-10';
-        JavaSE_11 = 'JavaSE-11';
-        JavaSE_12 = 'JavaSE-12';
-        JavaSE_13 = 'JavaSE-13';
-        JavaSE_14 = 'JavaSE-14';
-        JavaSE_15 = 'JavaSE-15';
-        JavaSE_16 = 'JavaSE-16';
-        JavaSE_17 = 'JavaSE-17';
-        JavaSE_18 = 'JavaSE-18';
+        J2SE_1_5 = 'J2SE-1.5',
+        JavaSE_1_6 = 'JavaSE-1.6',
+        JavaSE_1_7 = 'JavaSE-1.7',
+        JavaSE_1_8 = 'JavaSE-1.8',
+        JavaSE_9  = 'JavaSE-9',
+        JavaSE_10 = 'JavaSE-10',
+        JavaSE_11 = 'JavaSE-11',
+        JavaSE_12 = 'JavaSE-12',
+        JavaSE_13 = 'JavaSE-13',
+        JavaSE_14 = 'JavaSE-14',
+        JavaSE_15 = 'JavaSE-15',
+        JavaSE_16 = 'JavaSE-16',
+        JavaSE_17 = 'JavaSE-17',
+        JavaSE_18 = 'JavaSE-18',
+        JAVASE_19 = 'JavaSE-19'
 
 }
 ```
@@ -279,6 +318,7 @@ interface FormatSettingsOption {
 
 ```typescript
 interface GradleOption {
+        annotationProcessing?: EnableOption;
         arguments?: string[];
         enabled?: boolean;
         home?: string;
@@ -323,7 +363,7 @@ interface ImportOption {
          * Enable/disable the Maven importer,
          * default is true
          */
-        maven?: EnabledOption;
+        maven?: MavenImportOption;
         /**
          * Configure glob patterns for excluding folders,
          * default is 
@@ -356,8 +396,22 @@ interface IncompleteClasspath {
 
 ```typescript
 interface InlayHints {
-        parameterNames: EnabledOption;
+        parameterNames: ParameterNamesOption;
 }
+```
+
+```typescript
+interface JDTLSOptions {
+        androidSupport?: EnableOption;
+        lombokSupport?: EnableOption;
+        protofBufSupport?: EnableOption;
+}
+```
+
+```typescript
+interface JDTOptions {
+        ls?: JDTLSOptions;
+}       
 ```
 
 ```typescript
@@ -385,6 +439,13 @@ interface MavenOption {
 ```
 
 ```typescript
+interface MavenImportOption {
+        enabled?: boolean;
+        offline?: EnableOption;
+}
+```
+
+```typescript
 interface MavenOptions {
         downloadSources?: boolean;
         updateSnapshots?: boolean;
@@ -392,7 +453,23 @@ interface MavenOptions {
 ```
 
 ```typescript
+interface ParameterNamesOption {
+        enabled: boolean;
+        exclusions?: string[];
+}
+```
+
+```typescript
+enum ProjectEncodingOption {
+        ignore = 'IGNORE',
+        warning = 'WARNING',
+        setdefault = 'SETDEFAULT'
+}
+```
+
+```typescript
 interface ProjectOptions {
+        encoding?: ProjectEncodingOption;
         outputPath?: string;
         referencedLibraries?: string[] | ReferencedLibrariesOption; 
         resourceFilters?: string [];
@@ -444,10 +521,23 @@ interface SettingsOption {
 
 ```typescript
 enum SeverityKind {
-        ignore = 'ignore';
-        info = 'info';
-        warning = 'warning';
-        error = 'error';
+        ignore = 'ignore',
+        info = 'info',
+        warning = 'warning',
+        error = 'error'
+}
+```
+
+```typescript
+interface SignatureHelpOption {
+        enabled: boolean;
+        description?: EnableOption;
+}
+```
+
+```typescript
+interface SortMembersOption {
+        avoidVolatileChanges?: boolean;
 }
 ```
 
@@ -499,17 +589,17 @@ interface TraceOptions {
 
 ```typescript
 enum TraceKind {
-        off = 'off';
-        messages = 'messages';
-        verbose = 'verbose';
+        off = 'off',
+        messages = 'messages',
+        verbose = 'verbose'
 }
 ```
 
 ```typescript
 enum UpdateBuildConfigurationKind {
-        disabled = 'disabled';
-        interactive = 'interactive';
-        automatic = 'automatic';
+        disabled = 'disabled',
+        interactive = 'interactive',
+        automatic = 'automatic'
 }
 ```
 
