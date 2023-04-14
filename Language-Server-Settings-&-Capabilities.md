@@ -250,3 +250,7 @@ The list of options can be viewed in the [`ClientPreferences.java`](https://gith
 `shouldLanguageServerExitOnShutdown` - Client property indicating that the language server should exit immediately on receiving a shutdown() request, without waiting for the additional exit() request from the client.
 
 `excludedMarkerTypes` - Client property for a list of diagnostic types that should not be published, should any problems be a sub-type of the given diagnostic type.
+
+`skipProjectConfiguration` - Client property to indicate that the language server should not attempt to import & configure any detected projects.
+
+`skipTextEventPropagation` - Client property to indicate that the language client will handle document changes originating from the user (eg. typing) and the language server should not produce text edits for such events.
