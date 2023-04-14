@@ -251,6 +251,6 @@ The list of options can be viewed in the [`ClientPreferences.java`](https://gith
 
 `excludedMarkerTypes` - Client property for a list of diagnostic types that should not be published, should any problems be a sub-type of the given diagnostic type.
 
-`skipProjectConfiguration` - Client property to indicate that the language server should not attempt to import & configure any detected projects.
+`skipProjectConfiguration` - Client property to indicate that the language server should not attempt to import & configure any detected projects. This can be useful in cases where the client wishes to take ownership over project import/configuration.
 
 `skipTextEventPropagation` - Client property to indicate that the language client will handle document changes originating from the user (eg. typing) and the language server should not produce text edits for such events.
