@@ -245,8 +245,6 @@ The list of options can be viewed in the [`ClientPreferences.java`](https://gith
 
 `overrideMethodsPromptSupport` - Client supports using a prompt to allow a user to configure behaviour for the Override/Implement methods operation.
 
-`resolveAdditionalTextEditsSupport` - Client supports applying additional (potentially computationally intensive) text edits relating to a completion.
-
 `shouldLanguageServerExitOnShutdown` - Client property indicating that the language server should exit immediately on receiving a shutdown() request, without waiting for the additional exit() request from the client.
 
 `excludedMarkerTypes` - Client property for a list of diagnostic types that should not be published, should any problems be a sub-type of the given diagnostic type.
