@@ -151,6 +151,7 @@ interface JavaConfiguration {
         symbols?: SymbolsOption;
         templates?: TemplatesOption;
         trace?: TraceOptions;
+        edit?: EditOption;
 }
 ```
 
@@ -600,6 +601,16 @@ enum UpdateBuildConfigurationKind {
         disabled = 'disabled',
         interactive = 'interactive',
         automatic = 'automatic'
+}
+```
+
+```typescript
+interface EditOption {
+        /**
+         * Select the diagnostics strategy for unsaved changes when editing a Java file.
+         * For more information on how clients can use this setting, see https://github.com/eclipse/eclipse.jdt.ls/pull/2587#issue-1660481868
+         */
+        validateAllOpenBuffersOnChanges?: boolean;
 }
 ```
 
