@@ -104,7 +104,7 @@ interface JavaConfiguration {
         codeAction: CodeActionOption;
         completion: CompletionOptions;
         configuration?: ConfigurationOptions;
-        contentProvider:? ContentProvider;
+        contentProvider?: ContentProvider;
         eclipse?: EclipseOptions;
         errors?: ErrorsOptions;
         executeCommand?: EnabledOption;
