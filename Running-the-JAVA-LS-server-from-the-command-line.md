@@ -272,7 +272,7 @@ enum ExecutionEnvironment {
         JavaSE_1_6 = 'JavaSE-1.6',
         JavaSE_1_7 = 'JavaSE-1.7',
         JavaSE_1_8 = 'JavaSE-1.8',
-        JavaSE_9  = 'JavaSE-9',
+        JavaSE_9 = 'JavaSE-9',
         JavaSE_10 = 'JavaSE-10',
         JavaSE_11 = 'JavaSE-11',
         JavaSE_12 = 'JavaSE-12',
