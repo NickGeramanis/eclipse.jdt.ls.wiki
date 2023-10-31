@@ -234,7 +234,7 @@ interface CompletionOptions {
         matchCase?: CompletionMatchCaseOption;
         maxResults?: number;
         overwrite?: boolean;
-        postfix?: EnableOption;
+        postfix?: EnabledOption;
 }
 ```
 
@@ -319,7 +319,7 @@ interface FormatSettingsOption {
 
 ```typescript
 interface GradleOption {
-        annotationProcessing?: EnableOption;
+        annotationProcessing?: EnabledOption;
         arguments?: string[];
         enabled?: boolean;
         home?: string;
@@ -403,9 +403,9 @@ interface InlayHints {
 
 ```typescript
 interface JDTLSOptions {
-        androidSupport?: EnableOption;
-        lombokSupport?: EnableOption;
-        protofBufSupport?: EnableOption;
+        androidSupport?: EnabledOption;
+        lombokSupport?: EnabledOption;
+        protofBufSupport?: EnabledOption;
 }
 ```
 
@@ -442,7 +442,7 @@ interface MavenOption {
 ```typescript
 interface MavenImportOption {
         enabled?: boolean;
-        offline?: EnableOption;
+        offline?: EnabledOption;
 }
 ```
 
@@ -532,7 +532,7 @@ enum SeverityKind {
 ```typescript
 interface SignatureHelpOption {
         enabled: boolean;
-        description?: EnableOption;
+        description?: EnabledOption;
 }
 ```
 
