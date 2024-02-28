@@ -114,6 +114,11 @@ The list of options can also be viewed on the [`JavaCore.java`](https://help.ecl
 `org.eclipse.jdt.core.compiler.problem.unclosedCloseable` *Reporting a resource that is not closed properly.* `{  "error", "warning", "info", "ignore"  }`
 `org.eclipse.jdt.core.compiler.problem.potentiallyUnclosedCloseable` *Reporting a resource that may not be closed properly.* `{  "error", "warning", "info", "ignore"  }`
 `org.eclipse.jdt.core.compiler.problem.explicitlyClosedAutoCloseable` *Reporting a resource that is not managed by try-with-resources.* `{  "error", "warning", "info", "ignore"  }`
+`org.eclipse.jdt.core.compiler.annotation.resourceanalysis` *Enable the use of specific annotations for more precise analysis of resource leaks.* `{ "enabled", "disabled" }`
+`org.eclipse.jdt.core.compiler.annotation.owning` *Name of annotation type for owned resource values.* `{  }`
+`org.eclipse.jdt.core.compiler.annotation.notowning` *Name of annotation type for not-owned resource values.* `{  }`
+`org.eclipse.jdt.core.compiler.problem.insufficientResourceAnalysis` *Reporting a resource that is not managed by recommended strategies.* `{  "error", "warning", "info", "ignore"  }`
+`org.eclipse.jdt.core.compiler.problem.incompatibleOwningContract` *Reporting when a method override incompatibly changes the owning contract.* `{  "error", "warning", "info", "ignore"  }`
 `org.eclipse.jdt.core.compiler.problem.unlikelyCollectionMethodArgumentType` *Reporting a method invocation providing an argument of an unlikely type.* `{  "error", "warning", "info", "ignore"  }`
 `org.eclipse.jdt.core.compiler.problem.unlikelyCollectionMethodArgumentTypeStrict` *Perform strict analysis against the expected type of collection methods.* `{ "enabled", "disabled" }`
 `org.eclipse.jdt.core.compiler.problem.unlikelyEqualsArgumentType` *Reporting a method invocation providing an argument of an unlikely type to method equals.* `{  }`
@@ -176,6 +181,7 @@ The list of options can also be viewed on the [`JavaCore.java`](https://help.ecl
 `org.eclipse.jdt.core.classpath.mainOnlyProjectHasTestOnlyDependency` *Reporting if a project which has only main sources depends on a project with only test sources.* `{  "error", "ignore"  }`
 `org.eclipse.jdt.core.compiler.problem.enablePreviewFeatures` *Enabling support for preview language features.* `{ "enabled", "disabled" }`
 `org.eclipse.jdt.core.compiler.problem.reportPreviewFeatures` *Reporting Preview features.* `{  "warning", "info", "ignore"  }`
+`org.eclipse.jdt.core.compiler.ignoreUnnamedModuleForSplitPackage` *Ignore unnamed module for split package.* `{ "enabled", "disabled" }`
 `org.eclipse.jdt.core.timeoutForParameterNameFromAttachedJavadoc` *Set the timeout value for retrieving the* `{  }`
 `org.eclipse.jdt.core.codeComplete.visibilityCheck` *Activate Visibility Sensitive Completion.* `{ "enabled", "disabled" }`
 `org.eclipse.jdt.core.codeComplete.deprecationCheck` *Activate Deprecation Sensitive Completion.* `{ "enabled", "disabled" }`
@@ -188,8 +194,8 @@ The list of options can also be viewed on the [`JavaCore.java`](https://help.ecl
 `org.eclipse.jdt.core.codeComplete.localPrefixes` *Define the Prefixes for Local Variable Name.* `{  "&lt;prefix&gt;[,&lt;prefix&gt;]*"  }`
 `org.eclipse.jdt.core.codeComplete.argumentPrefixes` *Define the Prefixes for Argument Name.* `{  "&lt;prefix&gt;[,&lt;prefix&gt;]*"  }`
 `org.eclipse.jdt.core.codeComplete.fieldSuffixes` *Define the Suffixes for Field Name.* `{  "&lt;suffix&gt;[,&lt;suffix&gt;]*"  }`
-`org.eclipse.jdt.core.codeComplete.staticFieldSuffixes` *Define the Suffixes for Static Field Name.* `{  "&lt;suffix&gt;[,&lt;suffix&gt;]*"  }`
-`org.eclipse.jdt.core.codeComplete.staticFinalFieldSuffixes` *Define the Suffixes for Static Final Field Name.* `{  "&lt;suffix&gt;[,&lt;suffix&gt;]*"  }`
+`org.eclipse.jdt.core.codeComplete.staticFieldSuffixes` *Define the Suffixes for Static Field Name.* `{ @code "<suffix>[,<suffix>]*" &lt; where @code <suffix>  }`
+`org.eclipse.jdt.core.codeComplete.staticFinalFieldSuffixes` *Define the Suffixes for Static Final Field Name.* `{ @code "<suffix>[<suffix>]*" &lt; where @code <suffix> }`
 `org.eclipse.jdt.core.codeComplete.localSuffixes` *Define the Suffixes for Local Variable Name.* `{  "&lt;suffix&gt;[,&lt;suffix&gt;]*"  }`
 `org.eclipse.jdt.core.codeComplete.argumentSuffixes` *Define the Suffixes for Argument Name.* `{  "&lt;suffix&gt;[,&lt;suffix&gt;]*"  }`
 `org.eclipse.jdt.core.codeComplete.forbiddenReferenceCheck` *Activate Forbidden Reference Sensitive Completion.* `{ "enabled", "disabled" }`
