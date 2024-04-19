@@ -454,8 +454,16 @@ interface MavenOptions {
 ```
 
 ```typescript
+enum InlayHintsParameterMode {
+        none = 'none',
+        literals = 'literals',
+        all = 'all'
+}
+```
+
+```typescript
 interface ParameterNamesOption {
-        enabled: boolean;
+        enabled: InlayHintsParameterMode;
         exclusions?: string[];
 }
 ```
