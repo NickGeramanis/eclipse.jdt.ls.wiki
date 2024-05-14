@@ -282,8 +282,10 @@ enum ExecutionEnvironment {
         JavaSE_16 = 'JavaSE-16',
         JavaSE_17 = 'JavaSE-17',
         JavaSE_18 = 'JavaSE-18',
-        JAVASE_19 = 'JavaSE-19'
-
+        JAVASE_19 = 'JavaSE-19',
+        JAVASE_20 = 'JavaSE-20',
+        JAVASE_21 = 'JavaSE-21',
+        JAVASE_22 = 'JavaSE-22'
 }
 ```
 
