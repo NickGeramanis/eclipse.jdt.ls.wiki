@@ -136,7 +136,7 @@ interface JavaConfiguration {
          * Enable/disable the references code lens,
          * default is false
          */
-        referenceCodeLens?: EnabledOption;
+        referencesCodeLens?: EnabledOption;
         references?: ReferencesOption;
         rename?: EnabledOption;
         saveActions?: SaveActions;
@@ -592,7 +592,7 @@ interface ToStringOption {
 interface TraceOptions {
         /**
          * Traces the communication between VS Code and the Java language server,
-         * default is 'of'
+         * default is 'off'
          */
         server: TraceKind;
 }
