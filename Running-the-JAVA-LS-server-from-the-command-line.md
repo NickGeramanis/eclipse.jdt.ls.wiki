@@ -216,6 +216,8 @@ interface CompletionOptions {
          * ]
          */
         favoriteStaticMembers?: string[];
+        filteredTypes?:string[];
+        guessMethodArguments?: boolean;
         /** 
          * Defines the sorting order of import statements. 
          * A package or type name prefix (e.g. 'org.eclipse') is a valid entry.
@@ -228,8 +230,6 @@ interface CompletionOptions {
          *   "org"
          * ]
          */
-        filteredTypes?:string[];
-        guessMethodArguments?: boolean;
         importOrder?: string[];
         matchCase?: CompletionMatchCaseOption;
         maxResults?: number;
