@@ -121,9 +121,8 @@ interface JavaConfiguration {
         home?: string;
         /**
          * Enable/disable the implementations code lens,
-         * default is false
          */
-        implementationsCodeLens?: EnabledOption;
+        implementationCodeLens?: ImplementationsCodeLensKind;
         import?: ImportOption;
         inlayhints?: InlayHints;
         jdt?: JDTOptions;
@@ -134,7 +133,7 @@ interface JavaConfiguration {
         quickfix?: QuickFixOption;
         /**
          * Enable/disable the references code lens,
-         * default is false
+         * default is true
          */
         referencesCodeLens?: EnabledOption;
         references?: ReferencesOption;
@@ -150,7 +149,6 @@ interface JavaConfiguration {
         sources?: SourcesOption;
         symbols?: SymbolsOption;
         templates?: TemplatesOption;
-        trace?: TraceOptions;
         edit?: EditOption;
 }
 ```
@@ -216,7 +214,7 @@ interface CompletionOptions {
          * ]
          */
         favoriteStaticMembers?: string[];
-        filteredTypes?:string[];
+        filteredTypes?: string[];
         guessMethodArguments?: boolean;
         /** 
          * Defines the sorting order of import statements. 
@@ -235,6 +233,9 @@ interface CompletionOptions {
         maxResults?: number;
         overwrite?: boolean;
         postfix?: EnabledOption;
+        chain?: EnabledOption;
+        lazyResolveTextEdit?: EnabledOption;
+        collapseCompletionItems?: boolean;
 }
 ```
 
@@ -255,7 +256,7 @@ interface ContentProvider {
         /**
          * Preferred content provider (a 3rd party decompiler id, usually)
          */
-        preferred: string;
+        preferred: string[];
 
 }
 ```
@@ -406,8 +407,8 @@ interface InlayHints {
 ```typescript
 interface JDTLSOptions {
         androidSupport?: EnabledOption;
-        lombokSupport?: EnabledOption;
-        protofBufSupport?: EnabledOption;
+        javac?: EnabledOption;
+        protobufSupport?: EnabledOption;
 }
 ```
 
@@ -426,7 +427,7 @@ interface OrganizeImportsOption {
 
 ```typescript
 interface QuickFixOption {
-        showAt: string;
+        showAt: string; line
 }
 ```
 
@@ -438,6 +439,9 @@ interface MavenOption {
         userSettings?: string;
         globalSettings?: string;
         notCoveredPluginExecutionSeverity?: string;
+        lifecycleMappings?: string;
+        notCoveredPluginExecutionSeverity?: string;
+        defaultMojoExecutionAction?: DefaultMojoExecutionActionKind;
 }
 ```
 
@@ -445,6 +449,7 @@ interface MavenOption {
 interface MavenImportOption {
         enabled?: boolean;
         offline?: EnabledOption;
+        disableTestClasspathFlag?: boolean;
 }
 ```
 
@@ -520,6 +525,7 @@ interface SaveActions {
          * default is false
          */
         organizeImports: boolean;
+        cleanup: boolean;
 
 }
 ```
@@ -589,20 +595,18 @@ interface ToStringOption {
 ```
 
 ```typescript
-interface TraceOptions {
-        /**
-         * Traces the communication between VS Code and the Java language server,
-         * default is 'off'
-         */
-        server: TraceKind;
+enum ImplementationsCodeLensKind {
+        all = 'all',
+        types = 'types',
+        methods = 'methods'
 }
 ```
 
 ```typescript
-enum TraceKind {
-        off = 'off',
-        messages = 'messages',
-        verbose = 'verbose'
+enum DefaultMojoExecutionActionKind {
+        all = 'all',
+        types = 'types',
+        methods = 'methods'
 }
 ```
 
@@ -621,6 +625,7 @@ interface EditOption {
          * For more information on how clients can use this setting, see https://github.com/eclipse/eclipse.jdt.ls/pull/2587#issue-1660481868
          */
         validateAllOpenBuffersOnChanges?: boolean;
+        smartSemicolonDetection?: EnabledOption;
 }
 ```
 
@@ -649,9 +654,6 @@ InitializeParams: {
                         "userSettings": null
                     }
                 },
-                "trace": {
-                    "server": "verbose"
-                },
                 "import": {
                     "gradle": {
                         "enabled": true
@@ -673,9 +675,7 @@ InitializeParams: {
                 "signatureHelp": {
                     "enabled": false
                 },
-                "implementationsCodeLens": {
-                    "enabled": false
-                },
+                "implementationCodeLens": "all",
                 "format": {
                     "enabled": true
                 },
